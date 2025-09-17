@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%# Não pode deixar espaço entre "-" e include e nem a tag %>
+ <%- include ('./partials/head.ejs') %>
+ <%- include ('./partials/navbar.ejs') %>  
+  <body>
+      <div class="content">
+        <% if (users.length > 0) { %> <% users.forEach(user => { %>
+
+        <h3 class="title"><%= user.firstName %> <%= user.lastName %></h3>
+        <p><%= user.email %></p>
+
+        <% }) %> <% } else { %>
+        <p>não há usuarios para exibir...</p>
+        <% } %>
+      </div>
+  </body>
+</html>
